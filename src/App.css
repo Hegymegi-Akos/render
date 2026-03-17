@@ -1,0 +1,30 @@
+.api-link {
+  margin-bottom: 20px;
+}
+
+.api-link a {
+  color: #1877f2;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.api-link a:hover {
+  text-decoration: underline;
+}
+
+.status {
+  text-align: center;
+  color: #888;
+  padding: 24px;
+  font-size: 0.95rem;
+}
+
+.status.error {
+  color: #d93025;
+}
+
+.posts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}

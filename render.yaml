@@ -1,0 +1,30 @@
+services:
+  # Backend API szerver (Express + Swagger)
+  - type: web
+    name: comment-post-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    envVars:
+      - key: PORT
+        value: 3001
+      - key: SERVER_URL
+        fromService:
+          type: web
+          name: comment-post-backend
+          property: host
+
+  # Frontend (React + Vite + Bun)
+  - type: web
+    name: comment-post-frontend
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: comment-post-backend
+          property: host
